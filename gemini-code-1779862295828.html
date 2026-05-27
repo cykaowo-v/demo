@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.O.N.Y. 神經肌肉物理治療中心 | 官方網站 V13 完整版 [cite: 1]</title>
+    <style>
+        :root {
+            --oxford-blue: #0A192F;
+            --accent-blue: #38BDF8;
+            --bg-light: #F8FAFC;
+            --text-dark: #334155;
+            --text-gray: #64748B;
+            --whatsapp: #25D366;
+            --border-color: #E2E8F0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: var(--bg-light); color: var(--text-dark); line-height: 1.6; padding-top: 60px; padding-bottom: 80px; }
+        a { text-decoration: none; color: inherit; cursor: pointer; }
+        ul { padding-left: 20px; }
+        
+        /* 導航列 [cite: 10] */
+        header { position: fixed; top: 0; width: 100%; height: 60px; background: rgba(10, 25, 47, 0.95); backdrop-filter: blur(10px); color: white; display: flex; justify-content: space-between; align-items: center; padding: 0 5%; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .logo { font-size: 22px; font-weight: bold; letter-spacing: 2px; }
+        .desktop-nav { display: flex; gap: 25px; font-size: 15px; }
+        .desktop-nav a { transition: color 0.3s; font-weight: 500; }
+        .desktop-nav a:hover, .desktop-nav a.active { color: var(--accent-blue); }
+        .lang-switch { font-size: 12px; opacity: 0.8; cursor: pointer; } /* [cite: 11] */
+        
+        /* 行動端抽屜選單 [cite: 12] */
+        .hamburger { display: none; font-size: 24px; cursor: pointer; }
+        .mobile-drawer { position: fixed; top: 60px; right: -100%; width: 75%; height: calc(100vh - 60px); background: var(--oxford-blue); transition: right 0.4s cubic-bezier(0.25, 1, 0.5, 1); z-index: 999; padding: 40px 20px; display: flex; flex-direction: column; gap: 20px; }
+        .mobile-drawer.open { right: 0; }
+        .mobile-drawer a { color: white; font-size: 18px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+
+        /* 懸浮與轉化按鈕 [cite: 13] */
+        .fab-desktop { position: fixed; bottom: 30px; right: 30px; background: var(--whatsapp); color: white; padding: 15px 25px; border-radius: 50px; font-weight: bold; font-size: 16px; cursor: pointer; box-shadow: 0 10px 20px rgba(37,211,102,0.3); z-index: 999; display: flex; align-items: center; gap: 8px; transition: 0.3s; border: none; }
+        .fab-desktop:hover { transform: translateY(-3px); background: #20bd55; }
+        .mobile-bottom-bar { display: none; position: fixed; bottom: 0; width: 100%; height: 60px; background: white; border-top: 1px solid var(--border-color); z-index: 999; }
+        .mobile-bottom-bar button { flex: 1; border: none; font-weight: bold; font-size: 15px; cursor: pointer; }
+        
+        @media (max-width: 768px) {
+            .desktop-nav, .lang-switch, .fab-desktop { display: none; }
+            .hamburger, .mobile-bottom-bar { display: flex; }
+        }
+
+        /* 頁面切換設定 */
+        .page-section { display: none; animation: fadeIn 0.4s ease; min-height: 80vh; }
+        .page-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* 共用模組 */
+        .hero { height: 40vh; min-height: 300px; background: var(--oxford-blue); color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; position: relative; }
+        .hero video, .hero img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.4; z-index: 0; } /* [cite: 17] */
+        .hero-content { position: relative; z-index: 10; }
+        
+        .container { max-width: 1100px; margin: 0 auto; padding: 60px 20px; }
+        .section-title { font-size: 28px; color: var(--oxford-blue); margin-bottom: 30px; text-align: center; font-weight: bold; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+
+        /* 扁平化學術排版 (無色塊、無邊框) [cite: 33, 34, 62] */
+        .flat-text-layout { background: transparent; border: none; box-shadow: none; padding: 0; }
+        .flat-text-layout h3 { color: var(--oxford-blue); margin-bottom: 15px; font-size: 22px; }
+        .flat-text-layout p { margin-bottom: 15px; font-size: 16px; line-height: 1.8; }
+
+        /* 膠囊選單 [cite: 31] */
+        .capsule-tabs { display: flex; justify-content: center; gap: 15px; margin-top: 20px; flex-wrap: wrap; }
+        .capsule-tabs button { background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 10px 25px; border-radius: 30px; cursor: pointer; font-size: 15px; transition: 0.3s; backdrop-filter: blur(5px); } /* [cite: 58] */
+        .capsule-tabs button.active, .capsule-tabs button:hover { background: white; color: var(--oxford-blue); font-weight: bold; }
+        
+        .tab-content { display: none; animation: fadeIn 0.4s ease; }
+        .tab-content.active { display: block; }
+
+        /* Roadmap [cite: 36] */
+        .roadmap-card { border-left: 4px solid var(--accent-blue); padding-left: 20px; margin: 20px 0; background: white; padding: 20px; border-radius: 0 8px 8px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+
+        /* 互動案例庫熱區 [cite: 43] */
+        .anatomy-layout { display: flex; flex-wrap: wrap; gap: 50px; margin-top: 20px; }
+        .svg-container { flex: 1; min-width: 300px; background: white; border-radius: 12px; padding: 40px; display: flex; justify-content: center; align-items: center; border: 1px solid var(--border-color); }
+        .hotspot { fill: rgba(56, 189, 248, 0.2); stroke: var(--accent-blue); stroke-width: 2; cursor: pointer; transition: 0.3s; }
+        .hotspot:hover, .hotspot.active { fill: rgba(56, 189, 248, 0.9); }
+        
+        .case-matrix { flex: 1.5; min-width: 300px; }
+        .pain-list { display: none; background: white; padding: 25px; border-radius: 12px; border: 1px solid var(--border-color); }
+        .pain-list.active { display: block; animation: fadeIn 0.3s ease; }
+        .pain-item { padding: 15px; border-bottom: 1px solid #eee; cursor: pointer; transition: 0.2s; font-weight: 600; color: var(--text-dark); display: flex; justify-content: space-between; }
+        
+        .empirical-case-card { display: none; margin-top: 20px; background: white; border: 1px solid var(--border-color); border-top: 5px solid var(--oxford-blue); padding: 30px; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        .empirical-case-card.active { display: block; animation: fadeIn 0.4s ease; }
+        .data-tag { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 6px 15px; border-radius: 4px; font-size: 13px; font-weight: bold; margin-bottom: 20px; }
+
+        /* 跑馬燈  */
+        .marquee { overflow: hidden; white-space: nowrap; background: #fff; padding: 15px; font-weight: bold; color: var(--text-gray); border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 30px; }
+        
+        /* FAQ 手風琴 [cite: 22] */
+        details { background: white; margin-bottom: 15px; border-radius: 8px; border: 1px solid var(--border-color); }
+        summary { padding: 20px; font-weight: bold; cursor: pointer; color: var(--oxford-blue); display: flex; justify-content: space-between; align-items: center; list-style: none; }
+        summary::-webkit-details-marker { display: none; }
+        summary::after { content: '+'; color: var(--accent-blue); font-size: 20px; }
+        details[open] summary::after { content: '−'; }
+        details p { padding: 0 20px 20px; font-size: 14px; color: var(--text-gray); border-top: 1px solid #F8FAFC; margin-top: 5px; padding-top: 15px; }
+
+        .status-dot { display: inline-block; width: 10px; height: 10px; background: #22c55e; border-radius: 50%; margin-right: 8px; box-shadow: 0 0 8px #22c55e; } /* [cite: 62] */
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" onclick="navTo('home')">B.O.N.Y.</div>
+        <nav class="desktop-nav">
+            <a onclick="navTo('home')" class="nav-link active">首頁</a>
+            <a onclick="navTo('experts')" class="nav-link">醫療團隊</a>
+            <a onclick="navToTabs('services', 'neck')" class="nav-link">專科解方</a>
+            <a onclick="navTo('cases')" class="nav-link">真實案例</a>
+            <a onclick="navTo('insights')" class="nav-link">專業觀點</a>
+            <a onclick="navTo('contact')" class="nav-link">聯絡排期</a>
+        </nav>
+        <div class="lang-switch">繁 | 简 | EN [cite: 11]</div>
+        <div class="hamburger" onclick="toggleMenu()">☰ [cite: 12]</div>
+    </header>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+        <a onclick="navTo('home')">首頁</a>
+        <a onclick="navTo('experts')">醫療團隊</a>
+        <a onclick="navToTabs('services', 'neck')">專科解方</a>
+        <a onclick="navTo('cases')">真實案例</a>
+        <a onclick="navTo('insights')">專業觀點</a>
+        <a onclick="navTo('contact')">聯絡排期</a>
+    </div>
+
+    <button class="fab-desktop" onclick="openWhatsApp()">💬 WhatsApp 快速諮詢</button>
+    <div class="mobile-bottom-bar">
+        <button style="background: var(--whatsapp); color: white;" onclick="openWhatsApp()">WhatsApp 快速諮詢</button>
+        <button style="background: var(--oxford-blue); color: white;" onclick="navTo('contact')">線上預約</button>
+    </div>
+
+    <main id="home" class="page-section active">
+        <section class="hero">
+            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1200&q=80" alt="Fallback Poster [cite: 17]">
+            <div class="hero-content">
+                <h1 style="font-size: 40px; margin-bottom: 20px;">精準數據，重塑神經肌肉健康 [cite: 4]</h1>
+                <div style="display: flex; gap: 15px; justify-content: center; margin-top: 20px;">
+                    <button style="background: var(--whatsapp); color: white; padding: 12px 30px; border:none; border-radius:30px; font-weight:bold; cursor:pointer;" onclick="openWhatsApp()">WhatsApp 諮詢 [cite: 17]</button>
+                    <button style="background: white; color: var(--oxford-blue); padding: 12px 30px; border:none; border-radius:30px; font-weight:bold; cursor:pointer;" onclick="navTo('contact')">線上預約 [cite: 17]</button>
+                </div>
+            </div>
+        </section>
+
+        <div style="background: white; padding: 20px 0; border-bottom: 1px solid var(--border-color); text-align: center; font-weight: bold; font-size: 14px; overflow: hidden; white-space: nowrap;">
+            📰 灰階 Logo 橫向無限輪播列 (TVB | ViuTV | 經濟日報) [cite: 18]
+        </div>
+
+        <div class="container">
+            <div class="grid-3" style="margin-bottom: 60px;">
+                <div class="card" onclick="navToTabs('services', 'neck')" style="cursor:pointer">
+                    <h3 style="color: var(--oxford-blue); margin-bottom: 10px;">頸椎專科 [cite: 19]</h3>
+                </div>
+                <div class="card" onclick="navToTabs('services', 'neuro')" style="cursor:pointer">
+                    <h3 style="color: var(--oxford-blue); margin-bottom: 10px;">神經肌肉 [cite: 19]</h3>
+                </div>
+                <div class="card" onclick="navToTabs('services', 'sports')" style="cursor:pointer">
+                    <h3 style="color: var(--oxford-blue); margin-bottom: 10px;">運動創傷 [cite: 19]</h3>
+                </div>
+            </div>
+
+            <div style="background: var(--oxford-blue); color: white; border-radius: 12px; padding: 40px; display: flex; flex-wrap: wrap; gap: 40px; margin-bottom: 60px;">
+                <div style="flex: 1; background: #cbd5e1; border-radius: 8px;">[肖像圖] [cite: 20]</div>
+                <div style="flex: 2;">
+                    <h2>核心理念金句與富文本詳細論述 [cite: 20]</h2>
+                </div>
+            </div>
+
+            <h2 class="section-title">客戶康復故事 [cite: 21]</h2>
+            <div style="display: flex; gap: 20px; overflow-x: auto; padding-bottom: 20px;">
+                <div class="card" style="min-width: 300px;">展示 WhatsApp 真實回饋 [cite: 21]</div>
+            </div>
+
+            <h2 class="section-title">首頁通用問答 [cite: 22]</h2>
+            <details><summary>手風琴式折疊問答架構 [cite: 22]</summary><p>CMS 支援動態雙欄陣列新增 [cite: 22]</p></details>
+        </div>
+    </main>
+
+    <main id="experts" class="page-section">
+        <section class="hero" style="height: 250px;">
+            <div class="hero-content"><h1>核心專家與醫療團隊 [cite: 23]</h1></div>
+        </section>
+        
+        <div class="container">
+            <h2 style="color: var(--oxford-blue); font-size: 32px; margin-bottom: 20px;">程鈞筵 教授 Prof. Hugo Ching </h2>
+            <p style="font-size: 16px; margin-bottom: 40px; line-height: 1.8;">
+                西班牙國立醫科大學物理治療系終身榮譽教授、美國東北大學物理治療博士（Distinction）、英國伯明翰大學物理治療碩士、牛津大學實證醫學深研、香港科學園資助項目總監、香港足球會壁球部官方物理治療師 。
+            </p>
+
+            <h3 style="margin-bottom: 20px; color: var(--oxford-blue);">學術研究時間軸 </h3>
+            <div style="border-left: 2px solid var(--border-color); padding-left: 20px; margin-bottom: 60px;">
+                <div style="margin-bottom: 25px;"><strong>2024 至今</strong><br>創辦 B.O.N.Y. </div>
+                <div style="margin-bottom: 25px;"><strong>2022-2024</strong><br>榮譽教授任命 </div>
+                <div style="margin-bottom: 25px;"><strong>2020-2024</strong><br>英美學府與 NHS 臨床 </div>
+                <div><strong>2015-2019</strong><br>台灣醫學中心臨床 </div>
+            </div>
+
+            <h2 class="section-title">代表性媒體權威專訪 [cite: 26]</h2>
+            <div class="grid-3" style="margin-bottom: 60px;">
+                <div class="card" style="background:#000; color:white;">(1) 星島頭條專訪《辦公室工作易致腰背痛 專家教3大伸展動作紓緩》 </div>
+                <div class="card" style="background:#000; color:white;">(2) am730 專題《手腳麻痺無力 或患脊髓型頸椎病變》 </div>
+                <div class="card" style="background:#000; color:white;">(3) 香港01報導《擊退肩頸痛症 自律為先：解密數據痛症醫學》 </div>
+            </div>
+
+            <h2 class="section-title">專科治療師陣容 [cite: 29]</h2>
+            <div class="grid-3">
+                <div class="card" style="text-align: center; cursor: pointer;">點擊卡片彈出 Modals [cite: 29]</div>
+            </div>
+        </div>
+    </main>
+
+    <main id="services" class="page-section">
+        <section class="hero" style="height: 300px;">
+            <div class="hero-content">
+                <h1 id="services-title" style="font-size: 36px; margin-bottom: 20px;">通欄大 Banner [cite: 32]</h1>
+                <div class="capsule-tabs">
+                    <button class="active" onclick="switchService('neck', '頸椎專科', this)">頸椎專科 [cite: 31]</button>
+                    <button onclick="switchService('neuro', '神經肌肉徒手', this)">神經肌肉徒手 [cite: 31]</button>
+                    <button onclick="switchService('sports', '運動創傷復健', this)">運動創傷復健 [cite: 31]</button>
+                    <button onclick="switchService('corporate', '企業健康與預防', this)" style="border-color:#f59e0b;">企業健康與預防 [cite: 31]</button>
+                </div>
+            </div>
+        </section>
+        
+        <div class="container">
+            <div id="service-neck" class="tab-content active flat-text-layout">
+                <h3>三大核心醫學優勢 [cite: 33]</h3>
+                <p>採用純文字、無色塊、無邊框、無陰影之扁平化學術排版結構 [cite: 34]。</p>
+                <p><strong>精準解剖定位、數據驅動計畫、結構性治本重構 。</strong> 嚴禁含有任何企業、員工福利或 B2B 字眼 。</p>
+                
+                <h3 style="margin-top:40px;">三階段診療計畫 (Treatment Roadmap) [cite: 36]</h3>
+                <div class="roadmap-card"><strong>01. 數據評估 [cite: 36]</strong></div>
+                <div class="roadmap-card"><strong>02. 徒手復位 [cite: 36]</strong></div>
+                <div class="roadmap-card"><strong>03. 居家強化 [cite: 36]</strong></div>
+            </div>
+            
+            <div id="service-neuro" class="tab-content flat-text-layout">
+                <p>精準解剖定位、數據驅動計畫、結構性治本重構 。</p>
+                <div class="roadmap-card"><strong>01. 數據評估 [cite: 36]</strong></div>
+                <div class="roadmap-card"><strong>02. 徒手復位 [cite: 36]</strong></div>
+                <div class="roadmap-card"><strong>03. 居家強化 [cite: 36]</strong></div>
+            </div>
+
+            <div id="service-sports" class="tab-content flat-text-layout">
+                <p>精準解剖定位、數據驅動計畫、結構性治本重構 。</p>
+                <div class="roadmap-card"><strong>01. 數據評估 [cite: 36]</strong></div>
+                <div class="roadmap-card"><strong>02. 徒手復位 [cite: 36]</strong></div>
+                <div class="roadmap-card"><strong>03. 居家強化 [cite: 36]</strong></div>
+            </div>
+
+            <div id="service-corporate" class="tab-content flat-text-layout">
+                <div class="marquee">
+                    B2B 合作大廠: 東亞銀行、保誠保險、宏利、華為等 
+                </div>
+                <div class="grid-3">
+                    <div class="card" style="box-shadow: 0 4px 15px rgba(0,0,0,0.1); border: 1px solid var(--border-color);">
+                        <h3>職場講座 </h3><p>最少40人 </p>
+                    </div>
+                    <div class="card" style="box-shadow: 0 4px 15px rgba(0,0,0,0.1); border: 1px solid var(--border-color);">
+                        <h3>上門篩查 </h3><p>最少25人 </p>
+                    </div>
+                    <div class="card" style="box-shadow: 0 4px 15px rgba(0,0,0,0.1); border: 1px solid var(--border-color);">
+                        <h3>長期身心規劃 </h3><p>B2B 報價表單與方案 PDF 手冊下載 </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="cases" class="page-section">
+        <section class="hero" style="height: 300px;">
+            <div class="hero-content">
+                <h1>臨床科研案例庫 [cite: 42]</h1>
+                <p>Hero Subtitle [cite: 42]</p>
+            </div>
+        </section>
+        
+        <div class="container anatomy-layout">
+            <div class="svg-container">
+                <svg viewBox="0 0 200 500" width="100%" style="max-width: 250px;">
+                    <path d="M70,80 Q100,20 130,80 Q150,150 100,380 Q50,150 70,80 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+                    
+                    <circle cx="100" cy="30" r="15" class="hotspot" onclick="triggerHotspot('head', this)" />
+                    <text x="120" y="35" font-size="10">顳頜/頭部 </text>
+                    
+                    <circle cx="100" cy="60" r="15" class="hotspot" onclick="triggerHotspot('neck', this)" />
+                    <text x="120" y="65" font-size="10">頸部 </text>
+
+                    <circle cx="60" cy="90" r="15" class="hotspot" onclick="triggerHotspot('shoulder', this)" />
+                    <text x="30" y="95" font-size="10">肩部 </text>
+
+                    <circle cx="50" cy="150" r="15" class="hotspot" onclick="triggerHotspot('wrist', this)" />
+                    <text x="15" y="155" font-size="10">手部/手腕 </text>
+                    
+                    <circle cx="100" cy="180" r="18" class="hotspot" onclick="triggerHotspot('back', this)" />
+                    <text x="125" y="185" font-size="10">腰背部 </text>
+
+                    <circle cx="90" cy="280" r="18" class="hotspot" onclick="triggerHotspot('knee', this)" />
+                    <text x="40" y="285" font-size="10">髖膝關節 </text>
+
+                    <circle cx="90" cy="360" r="15" class="hotspot" onclick="triggerHotspot('ankle', this)" />
+                    <text x="50" y="365" font-size="10">足踝 </text>
+                </svg>
+            </div>
+
+            <div class="case-matrix">
+                <div id="list-neck" class="pain-list">
+                    <div class="pain-item" onclick="openCase('case-01')">脊髓型頸椎病變 [cite: 46] <span>➔</span></div>
+                    <div class="pain-item" onclick="openCase('case-01')">斜角肌卡壓臂神經叢 [cite: 46] <span>➔</span></div>
+                    <div class="pain-item" onclick="openCase('case-01')">小關節紊亂 [cite: 46] <span>➔</span></div>
+                </div>
+
+                <div id="case-01" class="empirical-case-card">
+                    <h3 style="color:var(--oxford-blue); margin-bottom:10px;">Patient Demographics：陳先生 - 34歲 軟體工程師 [cite: 50]</h3>
+                    <div class="data-tag">Clinical Diagnosis：詳細解剖學診斷名銜 [cite: 51]</div>
+                    
+                    <p style="font-size:14px; margin-top:15px; font-weight:bold;">VAS Pain Score Trend：初始痛覺評分與看診後對比趨勢數據 [cite: 52]</p>
+                    <p style="font-size:14px; margin-top:10px; font-weight:bold;">Objective Quantified Data：表面肌電圖 (sEMG) 或動態姿勢捕捉之前後量化數據對比 [cite: 53]</p>
+                    <p style="font-size:14px; margin-top:10px; font-weight:bold;">Treatment Course：康復週期與次數 (如：2週內解鎖85%代償張力) [cite: 54]</p>
+                    
+                    <blockquote style="border-left: 4px solid var(--accent-blue); padding: 15px; margin-top: 20px; background: #f0f9ff; font-style: italic;">
+                        Patient Retrospective Quote：病患真實感言富文本 [cite: 55]
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="insights" class="page-section">
+        <section class="hero" style="height: 250px;">
+            <div class="hero-content">
+                <h1>專業觀點與報導 [cite: 57]</h1>
+                <div class="capsule-tabs">
+                    <button class="active">半透明毛玻璃膠囊選單 [cite: 58]</button>
+                </div>
+            </div>
+        </section>
+        <div class="container grid-3">
+            <div class="card">
+                <span class="data-tag">E-E-A-T 作者與醫學審核者標籤 [cite: 59]</span>
+                <h3>Article/Media Grid [cite: 59]</h3>
+            </div>
+        </div>
+    </main>
+
+    <main id="contact" class="page-section">
+        <section class="hero" style="height: 250px;">
+            <div class="hero-content">
+                <h1 style="margin-bottom: 20px;">聯絡與專人排期 [cite: 60]</h1>
+                <div class="capsule-tabs">
+                    <button class="active">[中環總店 Central] [cite: 61]</button>
+                    <button>[元朗分店 Yuen Long] [cite: 61]</button>
+                </div>
+            </div>
+        </section>
+        
+        <div class="container">
+            <div class="flat-text-layout">
+                <h3 style="display: flex; align-items: center;"><span class="status-dot"></span> 智慧狀態指示燈 [cite: 62]</h3>
+                <p><strong>中環總店：</strong>中環德輔道中 19 號環球大廈 805 室（熱線 +852 6335 6379 / 港鐵 2 號出口直上 / 地庫及中環中心泊車） [cite: 62]</p>
+                <p><strong>元朗分店：</strong>元朗宏業東街 8 號朗壹廣場 2 座 9 樓 16 室（屯馬綫元朗站 Y 出口天橋直連） [cite: 62]</p>
+            </div>
+        </div>
+    </main>
+
+    <footer style="text-align: center; padding: 40px; background: #020617; color: var(--text-gray); font-size: 14px;">
+        <p>診所雙分店簡要資訊 | 醫療免責聲明 | 私隱政策 [cite: 14]</p>
+    </footer>
+
+    <script>
+        function navTo(pageId) {
+            document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.nav-link').forEach(a => a.classList.remove('active'));
+            const activeLink = document.querySelector(`.desktop-nav a[onclick*="${pageId}"]`);
+            if(activeLink) activeLink.classList.add('active');
+            document.getElementById('mobileDrawer').classList.remove('open');
+            window.scrollTo(0, 0); 
+        }
+
+        function navToTabs(pageId, tabType) {
+            navTo(pageId); 
+            setTimeout(() => {
+                const targetBtn = document.querySelector(`.capsule-tabs button[onclick*="${tabType}"]`);
+                if(targetBtn) targetBtn.click();
+            }, 50);
+        }
+
+        function toggleMenu() { document.getElementById('mobileDrawer').classList.toggle('open'); } // 點擊防呆自動關閉 [cite: 12]
+
+        function switchService(type, title, btn) {
+            document.getElementById('services-title').innerText = title;
+            const container = btn.closest('.capsule-tabs');
+            container.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('#services .tab-content').forEach(c => c.classList.remove('active'));
+            const targetContent = document.getElementById('service-' + type);
+            if(targetContent) targetContent.classList.add('active');
+        }
+
+        function triggerHotspot(part, element) {
+            document.querySelectorAll('.hotspot').forEach(h => h.classList.remove('active'));
+            element.classList.add('active');
+            document.querySelectorAll('.pain-list').forEach(l => l.classList.remove('active'));
+            document.querySelectorAll('.empirical-case-card').forEach(c => c.classList.remove('active'));
+            const targetList = document.getElementById('list-neck'); // Demo
+            if(targetList) targetList.classList.add('active');
+        }
+
+        function openCase(caseId) {
+            document.querySelectorAll('.empirical-case-card').forEach(c => c.classList.remove('active'));
+            const targetCase = document.getElementById(caseId);
+            if(targetCase) targetCase.classList.add('active');
+        }
+
+        function openWhatsApp() {
+            alert("跳轉 WhatsApp 預約諮詢 [cite: 4]");
+        }
+    </script>
+</body>
+</html>
